@@ -1,0 +1,95 @@
+﻿<Page x:Class="Sergeev_Kiku_UP2_322.Pages.StartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Sergeev_Kiku_UP2_322.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="StartPage">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/images/Лого.png" Width="100" Height="100"/>
+            </StackPanel>
+            <StackPanel  Orientation="Vertical">
+                <TextBlock Text="Поиск" Style="{StaticResource ResourceKey=text}"/>
+                <TextBox x:Name="titlefilter" Width="150" Height="25" TextChanged="titlefilter_textchanged" ToolTip="Введите текст для поиска по названию объявлений"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Сортировка" Style="{StaticResource ResourceKey=text}"/>
+                <ComboBox x:Name="sortcombobox" Width="150" Height="25" SelectedIndex="0" SelectionChanged="sortcombobox_selectionchanged"
+                          ToolTip="Выберите способ сортировки объявлений">
+                    <ComboBoxItem Content="По городу"/>
+                    <ComboBoxItem Content="По категории"/>
+                    <ComboBoxItem Content="По типу"/>
+                    <ComboBoxItem Content="По статусу"/>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Очистка" Style="{StaticResource ResourceKey=text}"/>
+                <Button x:Name="clearFilter" Style="{StaticResource ResourceKey=button}" Content="Очистить фильтр" Width="120" Height="25" Click="clearFilterButton_Click" ToolTip="Очистить фильтры и сортировку"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Авторизация" Style="{StaticResource ResourceKey=text}"/>
+                <Button x:Name="authButton" Style="{StaticResource ResourceKey=button}" Content="Войти" Width="120" Height="25" Click="authButton_Click" ToolTip="Перейти на страницу авторизации"/>
+            </StackPanel>
+        </StackPanel>
+
+
+        <ListView x:Name="listview_announcement" Grid.Row="1" HorizontalContentAlignment="Center" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  ToolTip="Список объявлений">>
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="10" Width="220">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="{Binding announcement_title}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=header}"/>
+                        <TextBlock Grid.Row="1" Text="{Binding announcement_description}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=announcement_text}"/>
+                        <TextBlock Grid.Row="2" Text="{Binding price}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=announcement_text}"/>
+                        <TextBlock Grid.Row="3" Text="{Binding announcement_post_date, StringFormat=yyyy-MM-dd}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=announcement_text}"/>
+                        <TextBlock Grid.Row="4" Text="{Binding City.city_name}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=announcement_text}"/>
+                        <TextBlock Grid.Row="5" Text="{Binding Category.category_name}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=announcement_text}"/>
+                        <TextBlock Grid.Row="6" Text="{Binding AnnouncementType.type_name}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=announcement_text}"/>
+                        <TextBlock Grid.Row="7" Text="{Binding Status.status_name}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=announcement_text}"/>
+                        <Image Grid.Row="8" Stretch="UniformToFill" Width="200" HorizontalAlignment="Center"
+                               ToolTip="Фотография товара">
+                            <Image.Source>
+                                <Binding Path="photo_url">
+                                    <Binding.TargetNullValue>
+                                        <BitmapImage UriSource="/images/image.png"/>
+                                    </Binding.TargetNullValue>
+                                </Binding>
+                            </Image.Source>
+                        </Image>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+    </Grid>
+</Page>
